@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SGHS System</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<!-- APP -->
+<div id="app">
+
+<div class="sidebar">
+  <h2>🏥 SGHS</h2>
+
+  <button onclick="toggleDark()">🌙</button>
+  <button onclick="toggleLang()">🌍</button>
+
+  <a onclick="show('dash')">Dashboard</a>
+  <a onclick="show('hosp')">Hospitals</a>
+  <a onclick="show('map')">Map</a>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<section id="dash" class="page active">
+
+<h1 id="title">Smart Hospital System</h1>
+
+<div class="cards">
+  <div class="card">Hospitals</div>
+  <div class="card">Doctors</div>
+  <div class="card">Queue: <span id="queue">0</span></div>
+</div>
+
+<canvas id="chart"></canvas>
+
+<div class="book">
+  <h3 id="bookText">Book Appointment</h3>
+
+  <input id="patient" placeholder="Patient Name">
+
+  <button onclick="book()">Book</button>
+
+  <p id="result"></p>
+</div>
+
+<!-- AI -->
+<div class="ai">
+  <h3>AI Doctor</h3>
+
+  <input id="msg" placeholder="Ask AI...">
+  <button onclick="ai()">Send</button>
+
+  <div id="chat"></div>
+</div>
+
+</section>
+
+<!-- HOSPITALS -->
+<section id="hosp" class="page">
+  <h2>Hospitals</h2>
+
+  <div class="card">Zefta Hospital</div>
+  <div class="card">Mahalla Hospital</div>
+  <div class="card">Tanta Hospital</div>
+</section>
+
+<!-- MAP -->
+<section id="map" class="page">
+  <h2>GPS Map</h2>
+  <div id="mapBox"></div>
+</section>
+
+</div>
+</div>
+
+<audio id="sound">
+  <source src="https://www.soundjay.com/buttons/sounds/button-3.mp3">
+</audio>
+
+<script src="app.js"></script>
+</body>
+</html>
